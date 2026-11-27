@@ -1,13 +1,21 @@
 
+/* ==========================================
+   CONECTA TECH 3.0
+   IDENTIDADE VISUAL
+========================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
   --purple: #7545df;
   --purple-dark: #5025ad;
+  --purple-light: #eee7ff;
   --dark: #171326;
   --text: #625d70;
   --light: #f7f5fc;
   --white: #ffffff;
+  --border: #eeeaf5;
+  --shadow: 0 15px 40px rgba(49, 25, 92, 0.09);
 }
 
 * {
@@ -21,12 +29,22 @@ body {
   font-family: 'Inter', sans-serif;
   color: var(--dark);
   background: var(--white);
+  line-height: 1.6;
 }
 
 a {
   text-decoration: none;
   color: inherit;
 }
+
+button,
+input {
+  font: inherit;
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
 
 .header {
   min-height: 82px;
@@ -35,11 +53,11 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 25px;
-  background: white;
-  border-bottom: 1px solid #eeeaf5;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 100;
 }
 
 .logo {
@@ -57,13 +75,16 @@ nav {
   gap: 27px;
 }
 
-nav a, .login {
+nav a,
+.login {
   font-size: 13px;
   font-weight: 600;
-  color: #625d70;
+  color: var(--text);
+  transition: .2s;
 }
 
-nav a:hover, .login:hover {
+nav a:hover,
+.login:hover {
   color: var(--purple);
 }
 
@@ -72,6 +93,21 @@ nav a:hover, .login:hover {
   align-items: center;
   gap: 20px;
 }
+
+.menu-toggle {
+  display: none;
+  background: var(--purple-light);
+  color: var(--purple-dark);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* ==========================================
+   BOTÕES
+========================================== */
 
 .btn {
   display: inline-block;
@@ -82,18 +118,32 @@ nav a:hover, .login:hover {
   font-size: 13px;
   font-weight: 700;
   border: 1px solid var(--purple);
-  transition: .2s;
+  transition: .25s;
   cursor: pointer;
 }
 
 .btn:hover {
   background: var(--purple-dark);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #7545df35;
 }
+
+.btn-outline {
+  background: transparent;
+  border-color: #c8afff;
+}
+
+.btn-outline:hover {
+  background: #ffffff18;
+}
+
+/* ==========================================
+   INÍCIO / APRESENTAÇÃO
+========================================== */
 
 .hero {
   background: linear-gradient(115deg, #f5f0ff, #fbfaff);
-  min-height: 520px;
+  min-height: 540px;
   padding: 95px 9%;
   display: flex;
   align-items: center;
@@ -141,7 +191,7 @@ nav a:hover, .login:hover {
   min-width: 250px;
   min-height: 280px;
   background: white;
-  border: 1px solid #eee7fb;
+  border: 1px solid var(--border);
   border-radius: 24px;
   box-shadow: 0 25px 70px #51309a20;
   display: flex;
@@ -158,7 +208,7 @@ nav a:hover, .login:hover {
   border-radius: 25px;
   display: grid;
   place-items: center;
-  background: #eee6ff;
+  background: var(--purple-light);
   color: var(--purple);
   font-size: 65px;
   margin-bottom: 25px;
@@ -175,6 +225,10 @@ nav a:hover, .login:hover {
   line-height: 1.6;
 }
 
+/* ==========================================
+   SEÇÕES
+========================================== */
+
 .section {
   padding: 85px 9%;
 }
@@ -184,7 +238,9 @@ nav a:hover, .login:hover {
   margin-bottom: 45px;
 }
 
-.section-heading h2, .about h2, .register h2 {
+.section-heading h2,
+.about h2,
+.register h2 {
   font-size: 34px;
   letter-spacing: -1px;
   margin: 13px 0;
@@ -195,6 +251,10 @@ nav a:hover, .login:hover {
   font-size: 14px;
 }
 
+/* ==========================================
+   SERVIÇOS
+========================================== */
+
 .service-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -202,19 +262,21 @@ nav a:hover, .login:hover {
 }
 
 .service {
-  padding: 28px 22px;
-  border: 1px solid #eeeaf5;
-  border-radius: 15px;
-  transition: .2s;
+  padding: 30px 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: white;
+  transition: .25s;
 }
 
-.service:hover, .professional:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px #33205c12;
+.service:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow);
+  border-color: #d9caff;
 }
 
 .service > span {
-  font-size: 30px;
+  font-size: 32px;
 }
 
 .service h3 {
@@ -222,11 +284,15 @@ nav a:hover, .login:hover {
   margin: 20px 0 10px;
 }
 
-.service p, .professional p {
+.service p {
   color: var(--text);
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.8;
 }
+
+/* ==========================================
+   PROFISSIONAIS
+========================================== */
 
 .professionals {
   background: var(--light);
@@ -243,8 +309,13 @@ nav a:hover, .login:hover {
   padding: 30px;
   text-align: center;
   border-radius: 17px;
-  border: 1px solid #eeeaf5;
-  transition: .2s;
+  border: 1px solid var(--border);
+  transition: .25s;
+}
+
+.professional:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
 }
 
 .avatar {
@@ -254,7 +325,7 @@ nav a:hover, .login:hover {
   place-items: center;
   margin: 0 auto 18px;
   border-radius: 50%;
-  background: #e9dfff;
+  background: var(--purple-light);
   color: var(--purple-dark);
   font-weight: 800;
   font-size: 23px;
@@ -265,7 +336,14 @@ nav a:hover, .login:hover {
   margin-bottom: 7px;
 }
 
-.location, .rating {
+.professional p {
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.location,
+.rating {
   display: block;
   font-size: 12px;
   margin-top: 12px;
@@ -292,6 +370,47 @@ nav a:hover, .login:hover {
   margin-top: 25px;
 }
 
+/* ==========================================
+   PESQUISA
+========================================== */
+
+.search-area {
+  max-width: 650px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 17px 20px;
+  border: 1px solid #ded5f1;
+  border-radius: 12px;
+  background: white;
+  color: var(--dark);
+  outline: none;
+  font-size: 14px;
+  transition: .2s;
+}
+
+#searchInput:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 4px #7545df18;
+}
+
+#searchInput::placeholder {
+  color: #a39bad;
+}
+
+#searchMessage {
+  color: var(--text);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* ==========================================
+   SOBRE O PROJETO
+========================================== */
+
 .about {
   padding: 85px 9%;
   display: grid;
@@ -306,9 +425,13 @@ nav a:hover, .login:hover {
   line-height: 2;
 }
 
+/* ==========================================
+   CADASTRO
+========================================== */
+
 .register {
   text-align: center;
-  padding: 80px 20px;
+  padding: 85px 20px;
   background: linear-gradient(120deg, #21133e, #45217f);
   color: white;
 }
@@ -336,17 +459,76 @@ nav a:hover, .login:hover {
   flex-wrap: wrap;
 }
 
-.btn-outline {
-  background: transparent;
-  border-color: #c8afff;
+/* ==========================================
+   JANELA DE INFORMAÇÕES
+========================================== */
+
+#connectaModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(15, 10, 30, .7);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
 }
 
-.btn-outline:hover {
-  background: #ffffff18;
+.modal-content {
+  position: relative;
+  background: white;
+  width: 100%;
+  max-width: 430px;
+  padding: 38px 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 25px 80px #0003;
+  animation: modalAppear .25s ease;
 }
+
+.modal-content h2 {
+  color: var(--purple-dark);
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.modal-content p {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-line;
+  margin-bottom: 25px;
+}
+
+.modal-close {
+  position: absolute;
+  right: 17px;
+  top: 12px;
+  border: none;
+  background: transparent;
+  font-size: 27px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   RODAPÉ
+========================================== */
 
 footer {
-  padding: 35px 9%;
+  padding: 40px 9%;
   background: #120d20;
   color: white;
   text-align: center;
@@ -363,17 +545,64 @@ footer small {
   font-size: 11px;
 }
 
-@media (max-width: 850px) {
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 1000px) {
+
   .header {
+    padding: 18px 5%;
+  }
+
+  .hero {
+    padding: 75px 6%;
+  }
+
+  .section {
+    padding: 70px 6%;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+
+  .header {
+    min-height: 70px;
+    padding: 15px 5%;
     flex-wrap: wrap;
   }
 
-  nav {
+  .menu-toggle {
+    display: block;
+    order: 2;
+  }
+
+  .header-actions {
     order: 3;
+    gap: 10px;
+  }
+
+  nav {
+    display: none;
+    order: 4;
     width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 0;
+  }
+
+  nav.active {
+    display: flex;
   }
 
   .hero {
@@ -382,12 +611,18 @@ footer small {
     padding: 65px 7%;
   }
 
+  .hero-content > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   .hero-info {
     justify-content: center;
   }
 
-  .service-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .hero-card {
+    width: 100%;
+    max-width: 350px;
   }
 
   .professional-grid {
@@ -396,24 +631,51 @@ footer small {
 
   .about {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 25px;
+    padding: 65px 7%;
   }
+
+  .section-heading h2,
+  .about h2,
+  .register h2 {
+    font-size: 28px;
+  }
+
 }
 
+/* ==========================================
+   CELULARES PEQUENOS
+========================================== */
+
 @media (max-width: 480px) {
-  .header-actions {
-    gap: 10px;
+
+  .logo {
+    font-size: 21px;
   }
 
   .header-actions .btn {
-    padding: 11px 13px;
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .login {
+    font-size: 11px;
   }
 
   .service-grid {
     grid-template-columns: 1fr;
   }
 
-  .section-heading h2, .about h2, .register h2 {
-    font-size: 27px;
+  .hero h1 {
+    font-size: 35px;
   }
+
+  .section {
+    padding: 60px 6%;
+  }
+
+  .modal-content {
+    padding: 35px 22px;
+  }
+
 }
